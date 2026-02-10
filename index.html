@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedGuard AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- External Libraries for new features -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+
+    <!-- ================= HERO SECTION ================= -->
+
+<!-- ADD ONLY: Hero Wrapper -->
+<section class="hero">
+  <div class="hero-container">
+    
+    <!-- EXISTING HERO CONTENT GOES HERE (UNCHANGED) -->
+
+ 
+
+
+    <section class="hero-section">
+    <div class="hero-content">
+        <span class="hero-badge">🛡️ AI Healthcare Protection</span>
+
+        <h1 class="hero-title">
+            Protect Patients from <br>
+            <span>Healthcare Scams</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            MedGuard AI detects fraudulent medical messages, fake insurance claims,
+            and scam communications in real time using AI-powered analysis.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#textTab" class="hero-btn primary">🔍 Try Live Detection</a>
+            <a href="#scamChart" class="hero-btn secondary">📊 View Dashboard</a>
+        </div>
+
+        <div class="hero-stats">
+  <div class="hero-stat">
+    <h3>99%</h3>
+    <span>Detection Accuracy</span>
+  </div>
+  <div class="hero-stat">
+    <h3>&lt;1s</h3>
+    <span>Analysis Time</span>
+  </div>
+  <div class="hero-stat">
+    <h3>Secure</h3>
+    <span>Privacy First</span>
+  </div>
+</div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="glow-circle"></div>
+        <div class="shield-icon">🧠🛡️</div>
+    </div>
+</section>
+ </div>
+</section>
+<!-- ================================================= -->
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <h1>🏥 MedGuard AI</h1>
+        <p class="subtitle">
+            AI-powered tool to detect healthcare scams and protect patient data
+        </p>
+        
+        <!-- ============================================ -->
+        <!-- NEW FEATURE 1: STATISTICS DASHBOARD -->
+        <!-- ============================================ -->
+        <div class="dashboard">
+            <h2>📊 Real-Time Scam Detection Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalScans">0</div>
+                    <div class="stat-label">Total Scans</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-number" id="scamsDetected">0</div>
+                    <div class="stat-label">Scams Detected</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-number" id="suspiciousCount">0</div>
+                    <div class="stat-label">Suspicious</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-number" id="safeCount">0</div>
+                    <div class="stat-label">Safe Messages</div>
+                </div>
+            </div>
+            
+            <!-- Chart -->
+            <div class="chart-container">
+                <canvas id="scamChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- ============================================ -->
+        <!-- NEW FEATURE 2: TABS FOR TEXT & IMAGE SCANNER -->
+        <!-- ============================================ -->
+        <div class="input-tabs">
+            <button class="tab-btn active" onclick="switchTab('text')">📝 Text Message</button>
+            <button class="tab-btn" onclick="switchTab('image')">📷 Image/PDF Scanner</button>
+        </div>
+        
+        <!-- TEXT INPUT TAB -->
+        <div id="textTab" class="input-section">
+            <label for="messageInput">
+                Paste medical SMS / Email / WhatsApp message:
+            </label>
+            <textarea 
+                id="messageInput" 
+                placeholder="Example: Your insurance claim is rejected. Click here to verify details..."
+                rows="6">
+            </textarea>
+            <button id="analyzeBtn">
+                Analyze Message
+            </button>
+        </div>
+        
+        <!-- IMAGE SCANNER TAB -->
+        <div id="imageTab" class="input-section" style="display:none;">
+            <label for="imageInput">
+                Upload medical bill, SMS screenshot, or PDF:
+            </label>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <p>Drag & drop image or click to browse</p>
+                <p class="upload-hint">Supports: JPG, PNG, PDF</p>
+                <input type="file" id="imageInput" accept="image/*,.pdf" style="display:none;">
+            </div>
+            <div id="imagePreview" style="display:none;">
+                <img id="previewImg" alt="Preview">
+                <button onclick="clearImage()" class="clear-btn">Clear Image</button>
+            </div>
+            <div id="ocrStatus" class="ocr-status"></div>
+            <button id="scanImageBtn" style="display:none;">
+                Scan & Analyze Image
+            </button>
+        </div>
+        
+        <!-- Result Section -->
+        <div id="result" class="result" style="display:none;">
+            <!-- AI result will appear here -->
+        </div>
+        
+        <!-- Risk Meter -->
+        <div class="risk-meter">
+            <div id="riskFill"></div>
+        </div>
+        
+        <!-- ============================================ -->
+        <!-- NEW FEATURE 3: EXPORT PDF BUTTON -->
+        <!-- ============================================ -->
+        <div id="exportSection" style="display:none; margin-top: 20px;">
+            <button id="exportPdfBtn" class="export-btn">
+                📄 Download Analysis Report (PDF)
+            </button>
+        </div>
+        
+        <!-- Awareness Campaign Section -->
+        <div id="awarenessSection" class="awareness" style="display:none;">
+            <h2>📢 Awareness Campaign Tools</h2>
+            <p class="subtitle">
+                Convert scam detection into ready-to-share awareness content
+            </p>
+            <div class="awareness-buttons">
+                <button id="videoBtn">🎥 Awareness Video Script</button>
+                <button id="infographicBtn">🖼 Infographic Content</button>
+                <button id="socialBtn">📱 Social Media Toolkit</button>
+            </div>
+            <div id="awarenessOutput" class="awareness-output">
+                <!-- Generated awareness content appears here -->
+            </div>
+            <button class="copy-btn" onclick="copyAwareness()">
+                📋 Copy Awareness Content
+            </button>
+        </div>
+        
+        <!-- Education Section -->
+        <div class="education">
+            <h2>🧠 Common Healthcare Scams</h2>
+            <ul>
+                <li><strong>Fake Insurance Claims</strong> – Messages asking for urgent payments</li>
+                <li><strong>Fake Hospital Appointments</strong> – Unknown links to confirm visits</li>
+                <li><strong>Medical Donation Scams</strong> – Requests for emergency funds</li>
+                <li><strong>Fake Lab Reports</strong> – Links to download reports</li>
+            </ul>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                ⚠️ MedGuard AI is an awareness and detection tool.  
+                Always verify medical communications through official channels.
+            </p>
+        </footer>
+    </div>
+    
+    <!-- JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
